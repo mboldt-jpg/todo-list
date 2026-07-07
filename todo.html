@@ -148,6 +148,25 @@
     font-size: 0.9rem;
     padding: 20px 0;
   }
+
+  #emailBtn {
+    width: 100%;
+    margin-top: 16px;
+    background: transparent;
+    color: var(--accent-dark);
+    border: 1px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  #emailBtn:hover {
+    background: var(--accent);
+    color: white;
+  }
 </style>
 </head>
 <body>
@@ -160,11 +179,13 @@
   </div>
   <ul id="list"></ul>
   <div class="empty-msg" id="emptyMsg">Nothing here yet — add a task above.</div>
+  <button id="emailBtn">Email List</button>
 </div>
 
 <script>
   const input = document.getElementById('taskInput');
   const addBtn = document.getElementById('addBtn');
+  const emailBtn = document.getElementById('emailBtn');
   const list = document.getElementById('list');
   const emptyMsg = document.getElementById('emptyMsg');
 
@@ -221,10 +242,29 @@
     input.focus();
   }
 
+  function emailTaskList() {
+    if (!tasks.length) {
+      alert('Your to-do list is empty — add a task before emailing it.');
+      return;
+    }
+
+    const recipient = prompt('Send the list to which email address?');
+    if (!recipient) return;
+
+    const subject = 'My To-Do List';
+    const body = tasks
+      .map(task => `[${task.done ? 'x' : ' '}] ${task.text}`)
+      .join('\n');
+
+    window.location.href =
+      `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   addBtn.addEventListener('click', addTask);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') addTask();
   });
+  emailBtn.addEventListener('click', emailTaskList);
 
   render();
 </script>

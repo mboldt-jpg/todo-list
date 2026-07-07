@@ -256,8 +256,8 @@
       .map(task => `[${task.done ? 'x' : ' '}] ${task.text}`)
       .join('\n');
 
-    window.location.href =
-      `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(gmailUrl, '_blank');
   }
 
   addBtn.addEventListener('click', addTask);
